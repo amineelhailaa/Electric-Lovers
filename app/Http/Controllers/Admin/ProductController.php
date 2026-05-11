@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Product;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Intervention\Image\Laravel\Facades\Image;
 
 class ProductController extends Controller
 {
@@ -71,7 +72,15 @@ class ProductController extends Controller
         ];
 
         if ($request->hasFile('image')) {
-            $data['image'] = $request->file('image')->store('products', 'public');
+            $file = $request->file('image');
+            $filename = 'products/' . time() . '_' . uniqid() . '.webp';
+            
+            $img = Image::read($file);
+            $img->scale(width: 1000); // Max width 1000px
+            $encoded = $img->toWebp(80); // 80% quality
+            
+            Storage::disk('public')->put($filename, (string) $encoded);
+            $data['image'] = $filename;
         }
 
         Product::create($data);
@@ -133,7 +142,16 @@ class ProductController extends Controller
             if ($product->image && Storage::disk('public')->exists($product->image)) {
                 Storage::disk('public')->delete($product->image);
             }
-            $data['image'] = $request->file('image')->store('products', 'public');
+
+            $file = $request->file('image');
+            $filename = 'products/' . time() . '_' . uniqid() . '.webp';
+            
+            $img = Image::read($file);
+            $img->scale(width: 1000); // Max width 1000px
+            $encoded = $img->toWebp(80); // 80% quality
+            
+            Storage::disk('public')->put($filename, (string) $encoded);
+            $data['image'] = $filename;
         }
 
         $product->update($data);
