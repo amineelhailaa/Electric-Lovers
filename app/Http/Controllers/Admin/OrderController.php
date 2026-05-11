@@ -8,6 +8,8 @@ use App\Models\Invoice;
 use App\Models\StatusLog;
 use App\Models\User;
 use App\Services\InvoiceService;
+use App\Exports\OrdersExport;
+use Maatwebsite\Excel\Facades\Excel;
 use Illuminate\Http\Request;
 
 class OrderController extends Controller
@@ -99,8 +101,8 @@ class OrderController extends Controller
 
     public function export(Request $request)
     {
-        // Will be implemented with maatwebsite/excel
-        return response()->json(['message' => 'Export feature coming soon']);
+        $filename = 'orders_' . now()->format('Y-m-d_H-i') . '.xlsx';
+        return Excel::download(new OrdersExport($request), $filename);
     }
 
     public function destroy(Order $order)
