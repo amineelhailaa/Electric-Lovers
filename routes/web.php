@@ -33,6 +33,14 @@ Route::get('/locale/{locale}', [LocaleController::class, 'switch'])->name('local
 |--------------------------------------------------------------------------
 */
 
+Route::get('debug-storage', function () {
+    $dir = storage_path('app/public/products');
+    if (!is_dir($dir)) {
+        return "Directory does not exist: $dir";
+    }
+    return \Illuminate\Support\Facades\File::allFiles($dir);
+});
+
 Route::get('storage/{path}', function ($path) {
     $absolutePath = storage_path('app/public/' . $path);
     if (!file_exists($absolutePath)) {
