@@ -27,6 +27,26 @@ Route::get('/menu', [LandingController::class, 'menu'])->name('menu');
 Route::post('/order', [LandingController::class, 'store'])->name('order.store');
 Route::get('/locale/{locale}', [LocaleController::class, 'switch'])->name('locale.switch');
 
+/*
+|--------------------------------------------------------------------------
+| Serve Storage Files (Heroku fallback)
+|--------------------------------------------------------------------------
+*/
+
+Route::get('storage/{path}', function ($path) {
+    $absolutePath = storage_path('app/public/' . $path);
+    if (!file_exists($absolutePath)) {
+        abort(404);
+    }
+    
+    $mimeType = \Illuminate\Support\Facades\File::mimeType($absolutePath);
+    
+    return response()->file($absolutePath, [
+        'Content-Type' => $mimeType,
+        'Cache-Control' => 'public, max-age=31536000'
+    ]);
+})->where('path', '.*');
+
 
 /*
 |--------------------------------------------------------------------------
