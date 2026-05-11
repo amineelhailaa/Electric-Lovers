@@ -6,7 +6,8 @@ use App\Http\Controllers\Controller;
 use App\Models\Product;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
-use Intervention\Image\Laravel\Facades\Image;
+use Intervention\Image\ImageManager;
+use Intervention\Image\Drivers\Gd\Driver;
 
 class ProductController extends Controller
 {
@@ -75,7 +76,8 @@ class ProductController extends Controller
             $file = $request->file('image');
             $filename = 'products/' . time() . '_' . uniqid() . '.webp';
             
-            $img = Image::read($file);
+            $manager = new ImageManager(new Driver());
+            $img = $manager->read($file);
             $img->scale(width: 1000); // Max width 1000px
             $encoded = $img->toWebp(80); // 80% quality
             
@@ -146,7 +148,8 @@ class ProductController extends Controller
             $file = $request->file('image');
             $filename = 'products/' . time() . '_' . uniqid() . '.webp';
             
-            $img = Image::read($file);
+            $manager = new ImageManager(new Driver());
+            $img = $manager->read($file);
             $img->scale(width: 1000); // Max width 1000px
             $encoded = $img->toWebp(80); // 80% quality
             
