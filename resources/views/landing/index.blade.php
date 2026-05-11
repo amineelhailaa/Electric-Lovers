@@ -15,7 +15,7 @@
       <div class="brand-logo"><img src="{{ asset('assets/logo.png') }}" alt="عشاق الكهرباء"></div>
       <div><div class="brand-name">عشاق الكهرباء</div><div class="brand-sub">ELECTRIC LOVERS</div></div>
     </a>
-    <div class="nav-links">
+    <div class="nav-links" id="navLinks">
       <a href="{{ route('landing') }}" style="color:var(--y)">{{ __('الرئيسية') }}</a>
       <a href="{{ route('menu') }}">{{ __('المتجر') }}</a>
       <a href="#about">{{ __('عن الكتاب') }}</a>
@@ -24,10 +24,10 @@
       <a href="#testimonials">{{ __('آراء القرّاء') }}</a>
       <a href="#faq">{{ __('الأسئلة') }}</a>
     </div>
-    <div style="display:flex;align-items:center;gap:.6rem">
+    <div class="nav-actions">
       {{-- Language dropdown --}}
       <div class="lang-dropdown" style="position:relative">
-        <button onclick="this.parentNode.classList.toggle('open')" style="display:flex;align-items:center;gap:.3rem;padding:.5rem .7rem;border-radius:8px;background:rgba(255,255,255,0.04);border:1px solid var(--line-strong);color:var(--text-2);font-size:13px;cursor:pointer">
+        <button onclick="this.parentNode.classList.toggle('open')" class="btn-action">
           <span class="material-symbols-outlined" style="font-size:16px">language</span> {{ app()->getLocale()==='ar'?'العربية':(app()->getLocale()==='fr'?'Français':'English') }}
           <span style="font-size:10px">▼</span>
         </button>
@@ -38,11 +38,14 @@
         </div>
       </div>
       @auth
-      <a href="{{ route('dashboard') }}" class="btn btn-ghost" style="padding:.6rem .9rem;font-size:13px"><span class="material-symbols-outlined" style="font-size:18px">lock</span></a>
+      <a href="{{ route('dashboard') }}" class="btn btn-ghost btn-icon"><span class="material-symbols-outlined" style="font-size:18px">lock</span></a>
       @else
-      <a href="{{ route('login') }}" class="btn btn-ghost" style="padding:.6rem .9rem;font-size:13px">{{ __('تسجيل') }}</a>
+      <a href="{{ route('login') }}" class="btn btn-ghost btn-login">{{ __('تسجيل') }}</a>
       @endauth
-      <button onclick="document.getElementById('orderModal').style.display='grid'" class="btn btn-primary" style="padding:.7rem 1.1rem;font-size:14.5px"><span class="material-symbols-outlined" style="font-size:18px">bolt</span> {{ __('اطلب الآن') }}</button>
+      <button onclick="document.getElementById('orderModal').style.display='grid'" class="btn btn-primary btn-order"><span class="material-symbols-outlined" style="font-size:18px">bolt</span> {{ __('اطلب الآن') }}</button>
+      <button class="burger" id="burger" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </button>
     </div>
   </div>
 </nav>
@@ -476,4 +479,22 @@
   });
 </script>
 @endif
+@push('scripts')
+<script>
+  function toggleMenu() {
+    const navLinks = document.getElementById('navLinks');
+    const burger = document.getElementById('burger');
+    navLinks.classList.toggle('open');
+    burger.classList.toggle('active');
+  }
+
+  // Close menu when clicking links
+  document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => {
+      document.getElementById('navLinks').classList.remove('open');
+      document.getElementById('burger').classList.remove('active');
+    });
+  });
+</script>
+@endpush
 @endsection
