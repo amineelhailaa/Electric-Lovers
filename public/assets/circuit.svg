@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <defs>
+    <pattern id="dots" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
+      <circle cx="20" cy="20" r="1.5" fill="#5fd4ff" opacity="0.3"></circle>
+    </pattern>
+  </defs>
+  <rect width="600" height="600" fill="url(#dots)"></rect>
+  <g stroke="#5fd4ff" stroke-width="1" fill="none" opacity="0.45">
+    <path d="M0 80 L120 80 L140 100 L260 100 L280 80 L420 80 L440 100 L600 100"></path>
+    <path d="M0 200 L80 200 L100 220 L100 280 L120 300 L300 300 L320 280 L320 220 L340 200 L600 200"></path>
+    <path d="M0 360 L160 360 L180 380 L320 380 L340 360 L460 360 L480 380 L600 380"></path>
+    <path d="M0 480 L100 480 L120 500 L240 500 L260 480 L380 480 L400 500 L520 500 L540 480 L600 480"></path>
+    <path d="M120 0 L120 60 L140 80"></path>
+    <path d="M260 0 L260 80"></path>
+    <path d="M280 0 L280 60 L300 80 L300 180"></path>
+    <path d="M440 0 L440 60 L460 80 L460 180"></path>
+    <path d="M180 600 L180 380"></path>
+    <path d="M340 600 L340 360"></path>
+    <path d="M540 600 L540 480"></path>
+  </g>
+  <g fill="#FFC726" opacity="0.55">
+    <circle cx="120" cy="80" r="3"></circle>
+    <circle cx="280" cy="80" r="3"></circle>
+    <circle cx="100" cy="220" r="3"></circle>
+    <circle cx="320" cy="220" r="3"></circle>
+    <circle cx="180" cy="380" r="3"></circle>
+    <circle cx="340" cy="380" r="3"></circle>
+    <circle cx="460" cy="380" r="3"></circle>
+    <circle cx="540" cy="480" r="3"></circle>
+    <circle cx="260" cy="500" r="3"></circle>
+    <circle cx="400" cy="500" r="3"></circle>
+  </g>
+  <g fill="none" stroke="#FFC726" stroke-width="1.2" opacity="0.4">
+    <rect x="195" y="92" width="50" height="16" rx="2"></rect>
+    <rect x="395" y="92" width="40" height="16" rx="2"></rect>
+    <rect x="155" y="292" width="50" height="16" rx="2"></rect>
+    <rect x="370" y="372" width="80" height="16" rx="2"></rect>
+  </g>
+</svg>
