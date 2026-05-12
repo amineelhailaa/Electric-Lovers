@@ -9,47 +9,7 @@
 <div class="bg-fx"><div class="bg-grid"></div><div class="bg-circuit"></div><div class="bg-noise"></div></div>
 
 {{-- NAV --}}
-<nav class="nav">
-  <div class="container nav-inner">
-    <a href="{{ route('landing') }}" class="brand" style="text-decoration:none;color:inherit">
-      <div class="brand-logo"><img src="{{ asset('assets/logo.png') }}" alt="عشاق الكهرباء"></div>
-      <div><div class="brand-name">{{ __('عشاق الكهرباء') }}</div><div class="brand-sub">{{ __('ELECTRIC LOVERS') }}</div></div>
-    </a>
-    <div class="nav-links" id="navLinks">
-      <a href="{{ route('landing') }}" style="color:var(--y)">{{ __('الرئيسية') }}</a>
-      <a href="{{ route('menu') }}">{{ __('المتجر') }}</a>
-      <a href="#about">{{ __('عن الكتاب') }}</a>
-      <a href="#why">{{ __('لماذا الكتاب') }}</a>
-      <a href="#preview">{{ __('معاينة') }}</a>
-      <a href="#testimonials">{{ __('آراء القرّاء') }}</a>
-      <a href="#faq">{{ __('الأسئلة') }}</a>
-    </div>
-    <div class="nav-actions">
-      {{-- Language dropdown --}}
-      <div class="lang-dropdown" style="position:relative">
-        <button onclick="this.parentNode.classList.toggle('open')" class="btn-action">
-          <span class="material-symbols-outlined" style="font-size:16px">language</span>
-          <span class="lang-current">{{ app()->getLocale()==='ar'?'العربية':(app()->getLocale()==='fr'?'Français':'English') }}</span>
-          <span class="lang-caret" style="font-size:10px">▼</span>
-        </button>
-        <div class="lang-menu" style="display:none;position:absolute;top:calc(100% + 6px);{{ app()->getLocale()==='ar'?'right':'left' }}:0;background:var(--panel);border:1px solid var(--line-strong);border-radius:10px;padding:4px;min-width:140px;box-shadow:var(--shadow-soft);z-index:99">
-          <a href="{{ route('locale.switch','ar') }}" style="display:block;padding:.5rem .8rem;border-radius:7px;text-decoration:none;color:{{ app()->getLocale()==='ar'?'var(--y)':'var(--text-2)' }};font-size:13.5px;{{ app()->getLocale()==='ar'?'background:rgba(255,199,38,0.1);':'' }}">العربية</a>
-          <a href="{{ route('locale.switch','fr') }}" style="display:block;padding:.5rem .8rem;border-radius:7px;text-decoration:none;color:{{ app()->getLocale()==='fr'?'var(--y)':'var(--text-2)' }};font-size:13.5px;{{ app()->getLocale()==='fr'?'background:rgba(255,199,38,0.1);':'' }}">Français</a>
-          <a href="{{ route('locale.switch','en') }}" style="display:block;padding:.5rem .8rem;border-radius:7px;text-decoration:none;color:{{ app()->getLocale()==='en'?'var(--y)':'var(--text-2)' }};font-size:13.5px;{{ app()->getLocale()==='en'?'background:rgba(255,199,38,0.1);':'' }}">English</a>
-        </div>
-      </div>
-      @auth
-      <a href="{{ route('dashboard') }}" class="btn btn-ghost btn-icon"><span class="material-symbols-outlined" style="font-size:18px">lock</span></a>
-      @else
-      <a href="{{ route('login') }}" class="btn btn-ghost btn-login">{{ __('تسجيل') }}</a>
-      @endauth
-      <button onclick="document.getElementById('orderModal').style.display='grid'" class="btn btn-primary btn-order"><span class="material-symbols-outlined" style="font-size:18px">bolt</span> {{ __('اطلب الآن') }}</button>
-      <button class="burger" id="burger" onclick="toggleMenu()">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-  </div>
-</nav>
+@include('landing.partials.nav', ['active' => 'landing'])
 
 {{-- HERO --}}
 <section class="hero">
@@ -480,22 +440,4 @@
   });
 </script>
 @endif
-@push('scripts')
-<script>
-  function toggleMenu() {
-    const navLinks = document.getElementById('navLinks');
-    const burger = document.getElementById('burger');
-    navLinks.classList.toggle('open');
-    burger.classList.toggle('active');
-  }
-
-  // Close menu when clicking links
-  document.querySelectorAll('.nav-links a').forEach(link => {
-    link.addEventListener('click', () => {
-      document.getElementById('navLinks').classList.remove('open');
-      document.getElementById('burger').classList.remove('active');
-    });
-  });
-</script>
-@endpush
 @endsection

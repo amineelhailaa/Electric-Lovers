@@ -194,14 +194,15 @@
   .nav-links a:hover{color:var(--text);background:rgba(255,255,255,0.04)}
   @media (max-width: 880px){
     .nav-links{display:none}
-    .nav-inner{padding:12px 0;gap:.65rem}
-    .brand{gap:.55rem;min-width:0}
-    .brand-logo{width:48px;height:48px;border-radius:13px}
-    .brand-name{font-size:21px;line-height:1.1}
-    .brand-sub{font-size:10px;letter-spacing:.1em}
-    .nav-actions{gap:.35rem;flex-shrink:0}
+    .nav-inner{padding:10px 0;gap:.5rem}
+    .brand{gap:.45rem;min-width:0;flex:1;overflow:hidden}
+    .brand-logo{width:42px;height:42px;border-radius:11px}
+    .brand-copy{min-width:0}
+    .brand-name{font-size:17px;line-height:1.05;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .brand-sub{font-size:9px;letter-spacing:.08em;white-space:nowrap}
+    .nav-actions{gap:.32rem;flex-shrink:0}
     .lang-current,.lang-caret{display:none}
-    .btn-action{width:40px;height:40px;padding:0!important;justify-content:center;border-radius:50%}
+    .btn-action{width:38px;height:38px;padding:0!important;justify-content:center;border-radius:50%}
     .btn-login,.btn-order{display:none}
   }
 
@@ -1008,11 +1009,12 @@
     width:36px;height:36px;border-radius:8px;
     background:rgba(255,255,255,0.06);color:#fff;
     border:0;font-size:18px;font-weight:600;cursor:pointer;
-    transition:.15s;
+    transition:.15s;display:grid;place-items:center;line-height:1;flex:0 0 36px;
+    touch-action:manipulation;
   }
   .qty button:hover{background:var(--y);color:#1a1100}
   .qty input{
-    flex:1;background:transparent;border:0;color:#fff;
+    flex:1;min-width:0;background:transparent;border:0;color:#fff;
     text-align:center;font-size:15px;font-weight:600;
     font-family:inherit;
   }

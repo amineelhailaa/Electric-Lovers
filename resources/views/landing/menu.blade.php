@@ -74,37 +74,7 @@
 <div class="bg-fx"><div class="bg-grid"></div><div class="bg-circuit"></div><div class="bg-noise"></div></div>
 
 {{-- NAV --}}
-<nav class="nav">
-  <div class="container nav-inner">
-    <a href="{{ route('landing') }}" class="brand" style="text-decoration:none;color:inherit">
-      <div class="brand-logo"><img src="{{ asset('assets/logo.png') }}" alt="عشاق الكهرباء"></div>
-      <div><div class="brand-name">عشاق الكهرباء</div><div class="brand-sub">ELECTRIC LOVERS</div></div>
-    </a>
-    <div class="nav-links">
-      <a href="{{ route('landing') }}">{{ __('الرئيسية') }}</a>
-      <a href="{{ route('menu') }}" style="color:var(--y)">{{ __('المتجر') }}</a>
-    </div>
-    <div style="display:flex;align-items:center;gap:.6rem">
-      {{-- Language dropdown --}}
-      <div class="lang-dropdown" style="position:relative">
-        <button onclick="this.parentNode.classList.toggle('open')" style="display:flex;align-items:center;gap:.3rem;padding:.5rem .7rem;border-radius:8px;background:rgba(255,255,255,0.04);border:1px solid var(--line-strong);color:var(--text-2);font-size:13px;cursor:pointer">
-          <span class="material-symbols-outlined" style="font-size:16px">language</span> {{ app()->getLocale()==='ar'?'العربية':(app()->getLocale()==='fr'?'Français':'English') }}
-          <span style="font-size:10px">▼</span>
-        </button>
-        <div class="lang-menu" style="display:none;position:absolute;top:calc(100% + 6px);{{ app()->getLocale()==='ar'?'right':'left' }}:0;background:var(--panel);border:1px solid var(--line-strong);border-radius:10px;padding:4px;min-width:140px;box-shadow:var(--shadow-soft);z-index:99">
-          <a href="{{ route('locale.switch','ar') }}" style="display:block;padding:.5rem .8rem;border-radius:7px;text-decoration:none;color:{{ app()->getLocale()==='ar'?'var(--y)':'var(--text-2)' }};font-size:13.5px;{{ app()->getLocale()==='ar'?'background:rgba(255,199,38,0.1);':'' }}">العربية</a>
-          <a href="{{ route('locale.switch','fr') }}" style="display:block;padding:.5rem .8rem;border-radius:7px;text-decoration:none;color:{{ app()->getLocale()==='fr'?'var(--y)':'var(--text-2)' }};font-size:13.5px;{{ app()->getLocale()==='fr'?'background:rgba(255,199,38,0.1);':'' }}">Français</a>
-          <a href="{{ route('locale.switch','en') }}" style="display:block;padding:.5rem .8rem;border-radius:7px;text-decoration:none;color:{{ app()->getLocale()==='en'?'var(--y)':'var(--text-2)' }};font-size:13.5px;{{ app()->getLocale()==='en'?'background:rgba(255,199,38,0.1);':'' }}">English</a>
-        </div>
-      </div>
-      @auth
-      <a href="{{ route('dashboard') }}" class="btn btn-ghost" style="padding:.6rem .9rem;font-size:13px"><span class="material-symbols-outlined" style="font-size:18px">lock</span></a>
-      @else
-      <a href="{{ route('login') }}" class="btn btn-ghost" style="padding:.6rem .9rem;font-size:13px">{{ __('تسجيل') }}</a>
-      @endauth
-    </div>
-  </div>
-</nav>
+@include('landing.partials.nav', ['active' => 'menu'])
 
 {{-- CONTENT --}}
 <section style="padding: 120px 0 60px;min-height:70vh">
@@ -224,10 +194,10 @@
 
         <div class="f-group">
           <label>{{ __('الكمية') }}</label>
-          <div class="qty" style="width: 150px">
-            <button type="button" onclick="let i=this.parentNode.querySelector('input');i.value=Math.max(1,parseInt(i.value||1)-1);updateTotal()">−</button>
-            <input type="number" name="quantity" min="1" max="10" value="{{ old('quantity', 1) }}" id="qtyInput" onchange="updateTotal()">
-            <button type="button" onclick="let i=this.parentNode.querySelector('input');i.value=Math.min(10,parseInt(i.value||1)+1);updateTotal()">+</button>
+          <div class="qty" style="width:150px">
+            <button type="button" onclick="changeQty(-1)" aria-label="{{ __('إنقاص الكمية') }}">−</button>
+            <input type="number" name="quantity" min="1" max="10" value="{{ old('quantity', 1) }}" id="qtyInput" inputmode="numeric" onchange="updateTotal()">
+            <button type="button" onclick="changeQty(1)" aria-label="{{ __('زيادة الكمية') }}">+</button>
           </div>
         </div>
 
@@ -260,6 +230,12 @@
     
     updateTotal();
     document.getElementById('orderModal').style.display='grid';
+  }
+
+  function changeQty(delta) {
+    const input = document.getElementById('qtyInput');
+    input.value = Math.min(10, Math.max(1, (parseInt(input.value) || 1) + delta));
+    updateTotal();
   }
 
   function updateTotal(){
