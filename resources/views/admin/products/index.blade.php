@@ -24,7 +24,7 @@
     <tr>
       <td>
         @if($p->image)
-          <img src="{{ $p->image_url }}" style="width:48px;height:48px;border-radius:8px;object-fit:cover">
+          <img src="{{ $p->optimizedImage(96) }}" loading="lazy" style="width:48px;height:48px;border-radius:8px;object-fit:cover">
         @else
           <div style="width:48px;height:48px;border-radius:8px;background:var(--panel-2);display:grid;place-items:center;color:var(--text-3)">
             <x-icon name="products" size="20" />

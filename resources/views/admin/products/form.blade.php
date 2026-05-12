@@ -52,7 +52,7 @@
         <input name="image" type="file" class="form-input" accept="image/*" id="imageInput" onchange="previewImage(this)">
         <div id="imagePreviewWrap" style="margin-top:.75rem;{{ (isset($product) && $product->image) ? '' : 'display:none;' }}">
           <img id="imagePreview"
-               src="{{ (isset($product) && $product->image) ? $product->image_url : '' }}"
+               src="{{ (isset($product) && $product->image) ? $product->optimizedImage(400) : '' }}"
                alt="Preview"
                style="max-width:200px;max-height:160px;border-radius:10px;border:1px solid var(--line-strong);object-fit:cover">
         </div>

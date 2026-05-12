@@ -119,7 +119,7 @@
       @foreach($products as $prod)
         <div class="menu-card">
           @if($prod->image)
-            <img src="{{ $prod->image_url }}" class="menu-img" alt="{{ $prod->translated_name }}">
+            <img src="{{ $prod->optimizedImage(400) }}" class="menu-img" alt="{{ $prod->translated_name }}" loading="lazy">
           @else
             <div class="menu-img" style="background:var(--panel-active);display:flex;align-items:center;justify-content:center"><span class="material-symbols-outlined" style="font-size:40px;color:var(--line-strong)">inventory_2</span></div>
           @endif
