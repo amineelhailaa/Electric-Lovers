@@ -17,7 +17,7 @@ class SetLocale
         }
 
         if (!$locale) {
-            $locale = $this->detectBrowserLocale($request);
+            $locale = 'ar';
         }
 
         if (in_array($locale, ['ar', 'fr', 'en'])) {
@@ -26,13 +26,5 @@ class SetLocale
         }
 
         return $next($request);
-    }
-
-    private function detectBrowserLocale(Request $request): string
-    {
-        $accept = $request->header('Accept-Language', '');
-        if (str_contains($accept, 'fr')) return 'fr';
-        if (str_contains($accept, 'en')) return 'en';
-        return 'ar';
     }
 }
