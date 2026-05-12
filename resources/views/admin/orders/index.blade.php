@@ -7,12 +7,13 @@
     <x-icon name="operators" size="14" /> {{ __('توزيع الطلبات') }}
   </button>
 </form>
-<a href="{{ route('admin.orders.export', request()->query()) }}" class="btn btn-ghost btn-sm">
+<button type="button" class="btn btn-ghost btn-sm" onclick="document.getElementById('exportModal').style.display='grid'">
   <x-icon name="export" size="14" /> {{ __('تصدير') }}
-</a>
+</button>
 @endsection
 
 @section('content')
+@php $exportStatuses = array_filter((array) request('status', [])); @endphp
 <div class="table-wrap">
   <div class="table-toolbar">
     <form method="GET" class="table-search">
@@ -80,4 +81,47 @@
   </table>
 </div>
 <div class="pagination">{{ $orders->links() }}</div>
+
+<div id="exportModal" class="modal-backdrop" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:100;place-items:center;padding:1rem" onclick="if(event.target===this)this.style.display='none'">
+  <div class="form-card" style="width:min(520px,100%);background:var(--bg-1);box-shadow:var(--shadow-soft)" onclick="event.stopPropagation()">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1rem">
+      <h3 style="margin:0">{{ __('تصدير الطلبات') }}</h3>
+      <button type="button" class="btn btn-ghost btn-sm" onclick="document.getElementById('exportModal').style.display='none'">×</button>
+    </div>
+
+    <form method="GET" action="{{ route('admin.orders.export') }}">
+      @if(request('search'))<input type="hidden" name="search" value="{{ request('search') }}">@endif
+      @if(request('assigned_to'))<input type="hidden" name="assigned_to" value="{{ request('assigned_to') }}">@endif
+      @if(request('city'))<input type="hidden" name="city" value="{{ request('city') }}">@endif
+
+      <div class="form-group">
+        <label class="form-label">{{ __('حالات الطلبات') }}</label>
+        <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem">
+          @foreach(\App\Models\Order::STATUSES as $s)
+            <label style="display:flex;align-items:center;gap:.45rem;padding:.55rem .7rem;border:1px solid var(--line-strong);border-radius:10px;color:var(--text-2);font-size:13px">
+              <input type="checkbox" name="status[]" value="{{ $s }}" {{ in_array($s, $exportStatuses, true) ? 'checked' : '' }}>
+              {{ __($s) }}
+            </label>
+          @endforeach
+        </div>
+        <small style="color:var(--text-3);font-size:12px">{{ __('اترك الحالات فارغة لتصدير كل الطلبات.') }}</small>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">{{ __('من تاريخ') }}</label>
+          <input type="date" name="date_from" value="{{ request('date_from') }}" class="form-input">
+        </div>
+        <div class="form-group">
+          <label class="form-label">{{ __('إلى تاريخ') }}</label>
+          <input type="date" name="date_to" value="{{ request('date_to') }}" class="form-input">
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;margin-top:.5rem">
+        <x-icon name="export" size="14" /> {{ __('تحميل Excel') }}
+      </button>
+    </form>
+  </div>
+</div>
 @endsection
