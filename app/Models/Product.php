@@ -57,6 +57,9 @@ class Product extends Model
         if (!$this->image) {
             return '';
         }
+        if (str_starts_with($this->image, 'http')) {
+            return $this->image;
+        }
         if (str_starts_with($this->image, 'assets/')) {
             return asset($this->image);
         }

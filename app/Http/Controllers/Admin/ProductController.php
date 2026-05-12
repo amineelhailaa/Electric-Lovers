@@ -5,9 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Product;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
-use Intervention\Image\ImageManager;
-use Intervention\Image\Drivers\Gd\Driver;
+use Cloudinary\Cloudinary;
 
 class ProductController extends Controller
 {
@@ -73,16 +71,20 @@ class ProductController extends Controller
         ];
 
         if ($request->hasFile('image')) {
-            $file = $request->file('image');
-            $filename = 'products/' . time() . '_' . uniqid() . '.webp';
-            
-            $manager = new ImageManager(new Driver());
-            $img = $manager->read($file);
-            $img->scale(width: 1000); // Max width 1000px
-            $encoded = $img->toWebp(80); // 80% quality
-            
-            Storage::disk('public')->put($filename, (string) $encoded);
-            $data['image'] = $filename;
+            $cloudinary = new Cloudinary(env('CLOUDINARY_URL'));
+            $result = $cloudinary->uploadApi()->upload(
+                $request->file('image')->getRealPath(),
+                [
+                    'folder' => 'products',
+                    'transformation' => [
+                        'width' => 1000,
+                        'crop' => 'scale',
+                        'quality' => 80,
+                        'format' => 'webp',
+                    ],
+                ]
+            );
+            $data['image'] = $result['secure_url'];
         }
 
         Product::create($data);
@@ -141,20 +143,24 @@ class ProductController extends Controller
         ];
 
         if ($request->hasFile('image')) {
-            if ($product->image && Storage::disk('public')->exists($product->image)) {
-                Storage::disk('public')->delete($product->image);
+            if ($product->image) {
+                $this->deleteCloudinaryImage($product->image);
             }
 
-            $file = $request->file('image');
-            $filename = 'products/' . time() . '_' . uniqid() . '.webp';
-            
-            $manager = new ImageManager(new Driver());
-            $img = $manager->read($file);
-            $img->scale(width: 1000); // Max width 1000px
-            $encoded = $img->toWebp(80); // 80% quality
-            
-            Storage::disk('public')->put($filename, (string) $encoded);
-            $data['image'] = $filename;
+            $cloudinary = new Cloudinary(env('CLOUDINARY_URL'));
+            $result = $cloudinary->uploadApi()->upload(
+                $request->file('image')->getRealPath(),
+                [
+                    'folder' => 'products',
+                    'transformation' => [
+                        'width' => 1000,
+                        'crop' => 'scale',
+                        'quality' => 80,
+                        'format' => 'webp',
+                    ],
+                ]
+            );
+            $data['image'] = $result['secure_url'];
         }
 
         $product->update($data);
@@ -168,12 +174,27 @@ class ProductController extends Controller
             return redirect()->back()->with('error', __('products.has_orders'));
         }
 
-        if ($product->image && Storage::disk('public')->exists($product->image)) {
-            Storage::disk('public')->delete($product->image);
+        if ($product->image) {
+            $this->deleteCloudinaryImage($product->image);
         }
 
         $product->delete();
 
         return redirect()->route('admin.products.index')->with('success', __('products.deleted'));
+    }
+
+    private function deleteCloudinaryImage(string $url): void
+    {
+        if (!str_starts_with($url, 'http')) {
+            return;
+        }
+
+        try {
+            if (preg_match('#/upload/(?:v\d+/)?(.+)\.\w+$#', $url, $matches)) {
+                $cloudinary = new Cloudinary(env('CLOUDINARY_URL'));
+                $cloudinary->uploadApi()->destroy($matches[1]);
+            }
+        } catch (\Throwable) {
+        }
     }
 }
