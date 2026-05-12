@@ -14,7 +14,7 @@
       <img src="{{ asset('assets/logo.png') }}" alt="{{ config('app.name') }}">
       <div class="sidebar-brand-text">
         <div class="sidebar-brand-name">{{ config('app.name') }}</div>
-        <div class="sidebar-brand-sub">Operator</div>
+        <div class="sidebar-brand-sub">{{ __('المشغّل') }}</div>
       </div>
     </div>
 
@@ -54,7 +54,7 @@
   <div class="main">
     <header class="topbar">
       <div style="display:flex;align-items:center;gap:.75rem">
-        <button class="sidebar-toggle" onclick="toggleSidebar()" aria-label="Toggle sidebar">
+        <button class="sidebar-toggle" onclick="toggleSidebar()" aria-label="{{ __('فتح القائمة') }}">
           <x-icon name="menu" size="18" />
         </button>
         <h1 class="topbar-title">@yield('page_title')</h1>

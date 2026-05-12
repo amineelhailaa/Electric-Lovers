@@ -165,7 +165,7 @@
     pointer-events:none;
   }
   .brand-logo{
-    width:46px;height:46px;border-radius:12px;
+    width:54px;height:54px;border-radius:14px;
     background:#fff;
     display:grid;place-items:center;
     overflow:hidden;
@@ -177,10 +177,10 @@
   }
   .brand-name{
     font-family:'Readex Pro',sans-serif;
-    font-weight:700;font-size:19px;letter-spacing:-0.01em;
+    font-weight:700;font-size:23px;letter-spacing:-0.01em;
   }
   .brand-sub{
-    font-size:11px;color:var(--text-3);
+    font-size:12px;color:var(--text-3);
     letter-spacing:.15em;
   }
   .nav-links{
@@ -194,6 +194,15 @@
   .nav-links a:hover{color:var(--text);background:rgba(255,255,255,0.04)}
   @media (max-width: 880px){
     .nav-links{display:none}
+    .nav-inner{padding:12px 0;gap:.65rem}
+    .brand{gap:.55rem;min-width:0}
+    .brand-logo{width:48px;height:48px;border-radius:13px}
+    .brand-name{font-size:21px;line-height:1.1}
+    .brand-sub{font-size:10px;letter-spacing:.1em}
+    .nav-actions{gap:.35rem;flex-shrink:0}
+    .lang-current,.lang-caret{display:none}
+    .btn-action{width:40px;height:40px;padding:0!important;justify-content:center;border-radius:50%}
+    .btn-login,.btn-order{display:none}
   }
 
   /* ============================ BUTTONS ============================ */
@@ -237,6 +246,12 @@
   }
 
   .btn-lg{padding:1.1rem 1.7rem;font-size:17px}
+  .cta-mobile{display:none}
+  @media (max-width: 600px){
+    .btn-price-order{width:100%;justify-content:center;padding:.95rem 1.1rem;font-size:15px}
+    .btn-price-order .cta-desktop{display:none}
+    .btn-price-order .cta-mobile{display:inline}
+  }
 
   /* ============================ HERO ============================ */
   .hero{

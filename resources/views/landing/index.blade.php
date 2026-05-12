@@ -13,7 +13,7 @@
   <div class="container nav-inner">
     <a href="{{ route('landing') }}" class="brand" style="text-decoration:none;color:inherit">
       <div class="brand-logo"><img src="{{ asset('assets/logo.png') }}" alt="عشاق الكهرباء"></div>
-      <div><div class="brand-name">عشاق الكهرباء</div><div class="brand-sub">ELECTRIC LOVERS</div></div>
+      <div><div class="brand-name">{{ __('عشاق الكهرباء') }}</div><div class="brand-sub">{{ __('ELECTRIC LOVERS') }}</div></div>
     </a>
     <div class="nav-links" id="navLinks">
       <a href="{{ route('landing') }}" style="color:var(--y)">{{ __('الرئيسية') }}</a>
@@ -28,8 +28,9 @@
       {{-- Language dropdown --}}
       <div class="lang-dropdown" style="position:relative">
         <button onclick="this.parentNode.classList.toggle('open')" class="btn-action">
-          <span class="material-symbols-outlined" style="font-size:16px">language</span> {{ app()->getLocale()==='ar'?'العربية':(app()->getLocale()==='fr'?'Français':'English') }}
-          <span style="font-size:10px">▼</span>
+          <span class="material-symbols-outlined" style="font-size:16px">language</span>
+          <span class="lang-current">{{ app()->getLocale()==='ar'?'العربية':(app()->getLocale()==='fr'?'Français':'English') }}</span>
+          <span class="lang-caret" style="font-size:10px">▼</span>
         </button>
         <div class="lang-menu" style="display:none;position:absolute;top:calc(100% + 6px);{{ app()->getLocale()==='ar'?'right':'left' }}:0;background:var(--panel);border:1px solid var(--line-strong);border-radius:10px;padding:4px;min-width:140px;box-shadow:var(--shadow-soft);z-index:99">
           <a href="{{ route('locale.switch','ar') }}" style="display:block;padding:.5rem .8rem;border-radius:7px;text-decoration:none;color:{{ app()->getLocale()==='ar'?'var(--y)':'var(--text-2)' }};font-size:13.5px;{{ app()->getLocale()==='ar'?'background:rgba(255,199,38,0.1);':'' }}">العربية</a>
@@ -162,7 +163,7 @@
         @for($j=0; $j<2; $j++)
           @for($i=0; $i<=4; $i++)
           <div class="preview-page" style="padding:1rem;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.1)">
-            <img src="{{ asset('assets/image copy '.$i.'.png') }}" alt="Page {{$i}}" style="width:100%;height:100%;object-fit:contain;border-radius:4px" loading="lazy">
+            <img src="{{ asset('assets/image copy '.$i.'.png') }}" alt="{{ __('صفحة :number', ['number' => $i]) }}" style="width:100%;height:100%;object-fit:contain;border-radius:4px" loading="lazy">
           </div>
           @endfor
         @endfor
@@ -283,7 +284,7 @@
           <span class="price-currency">{{ $product->currency }}</span>
         </div>
         <div style="display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap;margin-top:1.5rem">
-          <button onclick="document.getElementById('orderModal').style.display='grid'" class="btn btn-primary btn-lg"><span class="material-symbols-outlined" style="font-size:18px">bolt</span> {{ __('اطلب نسختك الآن — الدفع عند الاستلام') }}</button>
+          <button onclick="document.getElementById('orderModal').style.display='grid'" class="btn btn-primary btn-lg btn-price-order"><span class="material-symbols-outlined" style="font-size:18px">bolt</span> <span class="cta-desktop">{{ __('اطلب نسختك الآن — الدفع عند الاستلام') }}</span><span class="cta-mobile">{{ __('اطلب الآن') }}</span></button>
         </div>
       </div>
     </div>
@@ -321,7 +322,7 @@
       <div>
         <div class="brand" style="margin-bottom:1rem">
           <div class="brand-logo"><img src="{{ asset('assets/logo.png') }}" alt="عشاق الكهرباء"></div>
-          <div><div class="brand-name">عشاق الكهرباء</div><div class="brand-sub">ELECTRIC LOVERS</div></div>
+          <div><div class="brand-name">{{ __('عشاق الكهرباء') }}</div><div class="brand-sub">{{ __('ELECTRIC LOVERS') }}</div></div>
         </div>
         <p style="color:var(--text-3);font-size:14.5px;max-width:40ch;margin:0">{{ __('منصّة عربية متخصصة في نشر المعرفة الكهربائية العملية.') }}</p>
       </div>
