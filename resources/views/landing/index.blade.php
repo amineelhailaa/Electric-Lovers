@@ -2,42 +2,46 @@
 @section('title', $product ? $product->translated_name : config('app.name'))
 @section('og_title', $product ? $product->translated_name : config('app.name'))
 @section('og_type', 'product')
-@if($product && $product->image)
-@section('og_image', $product->optimizedImage(1200))
-@endif
+@section('og_image', ($product && $product->image) ? $product->optimizedImage(1200) : asset('assets/logo.png'))
 
 @push('styles')
 <link rel="stylesheet" href="{{ asset('css/landing.css') }}">
 @endpush
 
 @push('head')
-@if($product)
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Product",
-  "name": "{{ $product->translated_name }}",
-  "description": "{{ Str::limit(strip_tags($product->translated_description), 200) }}",
-  @if($product->image)"image": "{{ $product->optimizedImage(1200) }}",@endif
-  "offers": {
-    "@type": "Offer",
-    "price": "{{ $product->price }}",
-    "priceCurrency": "{{ $product->currency }}",
-    "availability": "https://schema.org/InStock",
-    "url": "{{ route('landing') }}"
+@php
+  $productSchema = null;
+  if ($product) {
+      $productSchema = [
+          '@context' => 'https://schema.org',
+          '@type' => 'Product',
+          'name' => $product->translated_name,
+          'description' => \Illuminate\Support\Str::limit(strip_tags($product->translated_description), 200),
+          'offers' => [
+              '@type' => 'Offer',
+              'price' => (string) $product->price,
+              'priceCurrency' => $product->currency,
+              'availability' => 'https://schema.org/InStock',
+              'url' => route('landing'),
+          ],
+      ];
+      if ($product->image) {
+          $productSchema['image'] = $product->optimizedImage(1200);
+      }
   }
-}
-</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "{{ config('app.name') }}",
-  "url": "{{ config('app.url') }}",
-  "logo": "{{ asset('assets/logo.png') }}"
-}
-</script>
+
+  $orgSchema = [
+      '@context' => 'https://schema.org',
+      '@type' => 'Organization',
+      'name' => config('app.name'),
+      'url' => config('app.url'),
+      'logo' => asset('assets/logo.png'),
+  ];
+@endphp
+@if($productSchema)
+<script type="application/ld+json">{!! json_encode($productSchema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}</script>
 @endif
+<script type="application/ld+json">{!! json_encode($orgSchema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}</script>
 @endpush
 
 @section('body')
