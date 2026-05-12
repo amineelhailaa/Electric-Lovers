@@ -67,4 +67,13 @@ class ChatController extends Controller
         $conversation = Conversation::between(auth()->id(), $user->id);
         return redirect()->route('admin.chat.show', $conversation);
     }
+
+    public function destroy(Conversation $conversation)
+    {
+        $conversation->messages()->delete();
+        $conversation->users()->detach();
+        $conversation->delete();
+
+        return redirect()->route('admin.chat.index')->with('success', __('chat.deleted'));
+    }
 }

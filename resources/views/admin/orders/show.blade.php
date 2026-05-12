@@ -109,7 +109,7 @@
 
     {{-- Invoice --}}
     @if($order->invoice)
-    <div class="form-card">
+    <div class="form-card" style="margin-bottom:1rem">
       <h3 style="margin-bottom:.5rem;display:flex;align-items:center;gap:.5rem">
         <x-icon name="invoices" size="15" style="color:var(--y)" /> {{ __('الفاتورة') }}
       </h3>
@@ -119,6 +119,17 @@
       </a>
     </div>
     @endif
+
+    {{-- Delete Order --}}
+    <div class="form-card">
+      <h3 style="margin-bottom:.75rem;color:var(--bad)">{{ __('منطقة الخطر') }}</h3>
+      <form method="POST" action="{{ route('admin.orders.destroy', $order) }}">
+        @csrf @method('DELETE')
+        <button type="submit" class="btn btn-danger btn-sm" style="width:100%;justify-content:center" onclick="return confirm('{{ __('هل أنت متأكد من حذف هذا الطلب نهائياً؟ لا يمكن التراجع.') }}')">
+          <x-icon name="trash" size="14" /> {{ __('حذف الطلب') }}
+        </button>
+      </form>
+    </div>
   </div>
 </div>
 @endsection

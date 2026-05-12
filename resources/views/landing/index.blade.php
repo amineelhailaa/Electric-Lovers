@@ -1,8 +1,43 @@
 @extends('layouts.base')
 @section('title', $product ? $product->translated_name : config('app.name'))
+@section('og_title', $product ? $product->translated_name : config('app.name'))
+@section('og_type', 'product')
+@if($product && $product->image)
+@section('og_image', $product->optimizedImage(1200))
+@endif
 
 @push('styles')
 <link rel="stylesheet" href="{{ asset('css/landing.css') }}">
+@endpush
+
+@push('head')
+@if($product)
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "{{ $product->translated_name }}",
+  "description": "{{ Str::limit(strip_tags($product->translated_description), 200) }}",
+  @if($product->image)"image": "{{ $product->optimizedImage(1200) }}",@endif
+  "offers": {
+    "@type": "Offer",
+    "price": "{{ $product->price }}",
+    "priceCurrency": "{{ $product->currency }}",
+    "availability": "https://schema.org/InStock",
+    "url": "{{ route('landing') }}"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "{{ config('app.name') }}",
+  "url": "{{ config('app.url') }}",
+  "logo": "{{ asset('assets/logo.png') }}"
+}
+</script>
+@endif
 @endpush
 
 @section('body')

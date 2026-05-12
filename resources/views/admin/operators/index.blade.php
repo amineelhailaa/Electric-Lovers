@@ -54,6 +54,12 @@
             {{ $op->is_active ? __('تعطيل') : __('تنشيط') }}
           </button>
         </form>
+        <form method="POST" action="{{ route('admin.operators.destroy', $op) }}" style="margin:0">
+          @csrf @method('DELETE')
+          <button type="submit" class="btn btn-danger btn-sm" style="padding:.35rem .6rem;font-size:12px" onclick="return confirm('{{ __('هل أنت متأكد من حذف هذا المشغّل؟') }}')">
+            <x-icon name="trash" size="13" />
+          </button>
+        </form>
       </td>
     </tr>
     @empty

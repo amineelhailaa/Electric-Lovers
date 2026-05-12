@@ -50,6 +50,16 @@
           <x-icon name="chat" /> {{ __('المحادثات') }}
         </a>
       </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-label">{{ __('تقارير') }}</div>
+        <a href="{{ route('admin.analytics.index') }}" class="sidebar-link {{ request()->routeIs('admin.analytics.*') ? 'active' : '' }}">
+          <x-icon name="dashboard" /> {{ __('الإحصائيات') }}
+        </a>
+        <a href="{{ route('admin.seo.index') }}" class="sidebar-link {{ request()->routeIs('admin.seo.*') ? 'active' : '' }}">
+          <x-icon name="search" /> {{ __('إعدادات SEO') }}
+        </a>
+      </div>
     </nav>
 
     <div class="sidebar-footer">

@@ -28,4 +28,15 @@ class InvoiceController extends Controller
             "invoice-{$invoice->invoice_number}.pdf"
         );
     }
+
+    public function destroy(Invoice $invoice)
+    {
+        if ($invoice->pdf_path && file_exists(storage_path('app/public/' . $invoice->pdf_path))) {
+            unlink(storage_path('app/public/' . $invoice->pdf_path));
+        }
+
+        $invoice->delete();
+
+        return redirect()->route('admin.invoices.index')->with('success', __('invoices.deleted'));
+    }
 }

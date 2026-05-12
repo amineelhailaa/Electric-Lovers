@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Order;
 use App\Models\User;
 use App\Models\Product;
+use App\Models\Visitor;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -25,6 +26,7 @@ class DashboardController extends Controller
             'this_month_orders' => Order::whereMonth('created_at', now()->month)->whereYear('created_at', now()->year)->count(),
             'total_operators' => User::where('role', 'operator')->count(),
             'total_products' => Product::count(),
+            'visitors_today' => Visitor::whereDate('created_at', today())->count(),
         ];
 
         $recentOrders = Order::with(['product', 'operator'])

@@ -28,10 +28,16 @@
         <span class="badge-status badge-shipped" style="font-size:11px">{{ strtoupper($inv->language) }}</span>
       </td>
       <td style="color:var(--text-3);font-size:13px">{{ $inv->generated_at?->format('d/m/Y H:i') ?? '—' }}</td>
-      <td>
+      <td style="display:flex;gap:.4rem;align-items:center">
         <a href="{{ route('admin.invoices.download', $inv) }}" class="btn btn-ghost btn-sm">
           <x-icon name="download" size="13" /> {{ __('تحميل') }}
         </a>
+        <form method="POST" action="{{ route('admin.invoices.destroy', $inv) }}" style="margin:0">
+          @csrf @method('DELETE')
+          <button type="submit" class="btn btn-danger btn-sm" style="padding:.35rem .6rem;font-size:12px" onclick="return confirm('{{ __('هل أنت متأكد من حذف هذه الفاتورة؟') }}')">
+            <x-icon name="trash" size="13" />
+          </button>
+        </form>
       </td>
     </tr>
     @empty

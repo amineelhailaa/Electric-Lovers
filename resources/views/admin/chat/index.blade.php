@@ -50,6 +50,14 @@
       @php $chatPartner = $conversation->users->firstWhere('id','!=',auth()->id()); @endphp
       {{ $chatPartner?->name ?? __('محادثة') }}
       <span class="online-dot {{ $chatPartner?->isOnline() ? 'on' : 'off' }}" style="margin-inline-start:.3rem"></span>
+      <div style="margin-inline-start:auto">
+        <form method="POST" action="{{ route('admin.chat.destroy', $conversation) }}" style="margin:0">
+          @csrf @method('DELETE')
+          <button type="submit" class="btn btn-danger btn-sm" style="padding:.3rem .5rem;font-size:11px" onclick="return confirm('{{ __('هل أنت متأكد من حذف هذه المحادثة؟') }}')">
+            <x-icon name="trash" size="12" /> {{ __('حذف') }}
+          </button>
+        </form>
+      </div>
     </div>
     <div style="flex:1;overflow-y:auto;padding:1rem;display:flex;flex-direction:column;gap:.6rem" id="chatMessages">
       @foreach($messages as $msg)

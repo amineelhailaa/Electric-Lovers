@@ -41,10 +41,16 @@
           <span class="badge-status badge-cancelled">{{ __('معطّل') }}</span>
         @endif
       </td>
-      <td>
+      <td style="display:flex;gap:.4rem;align-items:center">
         <a href="{{ route('admin.products.edit', $p) }}" class="btn btn-ghost btn-sm">
           <x-icon name="edit" size="13" /> {{ __('تعديل') }}
         </a>
+        <form method="POST" action="{{ route('admin.products.destroy', $p) }}" style="margin:0">
+          @csrf @method('DELETE')
+          <button type="submit" class="btn btn-danger btn-sm" style="padding:.35rem .6rem;font-size:12px" onclick="return confirm('{{ __('هل أنت متأكد من حذف هذا المنتج؟') }}')">
+            <x-icon name="trash" size="13" /> {{ __('حذف') }}
+          </button>
+        </form>
       </td>
     </tr>
     @empty

@@ -52,6 +52,15 @@
     <div class="stat-value green">{{ number_format($stats['total_revenue']) }}</div>
     <div class="stat-sub">{{ __('من الطلبات المُسلّمة') }}</div>
   </div>
+
+  <div class="stat-card">
+    <div class="stat-card-header">
+      <div class="stat-label">{{ __('الزوار اليوم') }}</div>
+      <div class="stat-icon blue"><x-icon name="user" size="20" /></div>
+    </div>
+    <div class="stat-value blue">{{ $stats['visitors_today'] }}</div>
+    <div class="stat-sub"><a href="{{ route('admin.analytics.index') }}" style="color:var(--b);font-size:12px">{{ __('عرض التفاصيل') }} →</a></div>
+  </div>
 </div>
 
 {{-- Chart Section --}}

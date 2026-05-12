@@ -3,12 +3,15 @@
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\LandingController;
 use App\Http\Controllers\LocaleController;
+use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboard;
 use App\Http\Controllers\Admin\OrderController as AdminOrderController;
 use App\Http\Controllers\Admin\ProductController as AdminProductController;
 use App\Http\Controllers\Admin\OperatorController;
 use App\Http\Controllers\Admin\InvoiceController;
 use App\Http\Controllers\Admin\ChatController as AdminChatController;
+use App\Http\Controllers\Admin\AnalyticsController;
+use App\Http\Controllers\Admin\SeoController;
 use App\Http\Controllers\Operator\DashboardController as OperatorDashboard;
 use App\Http\Controllers\Operator\OrderController as OperatorOrderController;
 use App\Http\Controllers\Operator\ChatController as OperatorChatController;
@@ -26,6 +29,7 @@ Route::get('/', [LandingController::class, 'index'])->name('landing');
 Route::get('/menu', [LandingController::class, 'menu'])->name('menu');
 Route::post('/order', [LandingController::class, 'store'])->name('order.store');
 Route::get('/locale/{locale}', [LocaleController::class, 'switch'])->name('locale.switch');
+Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');
 
 /*
 |--------------------------------------------------------------------------
@@ -83,12 +87,21 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:admin'])->grou
     // Invoices
     Route::get('/invoices', [InvoiceController::class, 'index'])->name('invoices.index');
     Route::get('/invoices/{invoice}/download', [InvoiceController::class, 'download'])->name('invoices.download');
+    Route::delete('/invoices/{invoice}', [InvoiceController::class, 'destroy'])->name('invoices.destroy');
 
     // Chat
     Route::get('/chat', [AdminChatController::class, 'index'])->name('chat.index');
     Route::get('/chat/{conversation}', [AdminChatController::class, 'show'])->name('chat.show');
     Route::post('/chat/{conversation}/send', [AdminChatController::class, 'send'])->name('chat.send');
     Route::get('/chat/start/{user}', [AdminChatController::class, 'start'])->name('chat.start');
+    Route::delete('/chat/{conversation}', [AdminChatController::class, 'destroy'])->name('chat.destroy');
+
+    // Analytics
+    Route::get('/analytics', [AnalyticsController::class, 'index'])->name('analytics.index');
+
+    // SEO Settings
+    Route::get('/seo', [SeoController::class, 'index'])->name('seo.index');
+    Route::put('/seo', [SeoController::class, 'update'])->name('seo.update');
 });
 
 /*

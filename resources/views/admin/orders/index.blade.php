@@ -68,10 +68,16 @@
       <td><span class="badge-status badge-{{ $order->status }}">{{ __($order->status) }}</span></td>
       <td>{{ $order->operator?->name ?? '—' }}</td>
       <td style="color:var(--text-3);font-size:13px">{{ $order->created_at->format('d/m/Y') }}</td>
-      <td>
+      <td style="display:flex;gap:.4rem;align-items:center">
         <a href="{{ route('admin.orders.show', $order) }}" class="btn btn-ghost btn-sm">
           <x-icon name="eye" size="13" /> {{ __('عرض') }}
         </a>
+        <form method="POST" action="{{ route('admin.orders.destroy', $order) }}" style="margin:0">
+          @csrf @method('DELETE')
+          <button type="submit" class="btn btn-danger btn-sm" style="padding:.35rem .6rem;font-size:12px" onclick="return confirm('{{ __('هل أنت متأكد من حذف هذا الطلب؟') }}')">
+            <x-icon name="trash" size="13" />
+          </button>
+        </form>
       </td>
     </tr>
     @empty
