@@ -8,34 +8,35 @@
 @endpush
 
 @push('head')
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "ItemList",
-  "name": "{{ __('قائمة المنتجات') }}",
-  "numberOfItems": {{ $products->count() }},
-  "itemListElement": [
-    @foreach($products as $i => $p)
-    {
-      "@type": "ListItem",
-      "position": {{ $i + 1 }},
-      "item": {
-        "@type": "Product",
-        "name": "{{ $p->translated_name }}",
-        @if($p->image)"image": "{{ $p->optimizedImage(800) }}",@endif
-        "offers": {
-          "@type": "Offer",
-          "price": "{{ $p->price }}",
-          "priceCurrency": "{{ $p->currency }}",
-          "availability": "https://schema.org/InStock"
-        }
-      }
-    }{{ !$loop->last ? ',' : '' }}
-    @endforeach
-  ]
-}
-</script>
-@endpush<style>
+@php
+  $itemListSchema = [
+      '@context' => 'https://schema.org',
+      '@type' => 'ItemList',
+      'name' => __('قائمة المنتجات'),
+      'numberOfItems' => $products->count(),
+      'itemListElement' => $products->values()->map(function($p, $i) {
+          $item = [
+              '@type' => 'ListItem',
+              'position' => $i + 1,
+              'item' => array_filter([
+                  '@type' => 'Product',
+                  'name' => $p->translated_name,
+                  'image' => $p->image ? $p->optimizedImage(800) : null,
+                  'offers' => [
+                      '@type' => 'Offer',
+                      'price' => (string) $p->price,
+                      'priceCurrency' => $p->currency,
+                      'availability' => 'https://schema.org/InStock',
+                  ],
+              ]),
+          ];
+          return $item;
+      })->toArray(),
+  ];
+@endphp
+<script type="application/ld+json">{!! json_encode($itemListSchema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}</script>
+@endpush
+<style>
 .menu-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
