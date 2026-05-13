@@ -36,6 +36,8 @@
 @endphp
 <script type="application/ld+json">{!! json_encode($itemListSchema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}</script>
 @endpush
+
+@push('head')
 <style>
 .menu-grid {
   display: grid;
